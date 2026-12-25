@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#051328">
+<title>Winterfest · Un regalo para Miranda</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="transition-veil" id="veil"></div>
+
+<!-- ===== LOBBY ===== -->
+<section id="lobby" class="screen active">
+    <div class="bg-layer lobby-bg" id="lobbyBg"></div>
+    <canvas class="snow-canvas" id="snowLobby"></canvas>
+
+    <header class="fn-topbar">
+        <div class="fn-left-group">
+            <nav class="fn-nav">
+                <button class="fn-nav-item active" data-nav="lobby" onclick="transitionTo('lobby')"><span>INICIO</span></button>
+                <button class="fn-nav-item locked" data-nav="cabin" onclick="transitionTo('cabin')"><span>CABAÑA</span></button>
+                <button class="fn-nav-item locked" data-nav="reveal" onclick="transitionTo('reveal')"><span>CARTA</span></button>
+            </nav>
+        </div>
+        <div class="fn-right-group">
+            <button class="fn-pill" onclick="enterCabin()"><span>WINTERFEST · 1 REGALO</span></button>
+        </div>
+    </header>
+
+    <main class="lobby-stage">
+        <div class="lobby-dock">
+            <div class="winterfest-tag">★ WINTERFEST PRESENTS</div>
+            <h1>PARA TI,<br><span>MIRANDA.</span></h1>
+            <p>Entra a la cabaña y abre tu regalo mi amor juas juas juas</p>
+            <button class="fn-play-btn" onclick="enterCabin()">
+                <span>▶ ENTRAR A LA CABAÑA</span>
+            </button>
+        </div>
+    </main>
+</section>
+
+<!-- ===== CABAÑA ===== -->
+<section id="cabin" class="screen">
+    <div class="bg-layer cabin-bg" id="cabinBg"></div>
+    <div class="fire-glow"></div>
+
+    <header class="fn-topbar">
+        <div class="fn-left-group">
+            <button class="fn-hamburger" onclick="transitionTo('lobby')" title="Volver">←</button>
+            <nav class="fn-nav">
+                <button class="fn-nav-item" data-nav="lobby" onclick="transitionTo('lobby')"><span>INICIO</span></button>
+                <button class="fn-nav-item active" data-nav="cabin" onclick="transitionTo('cabin')"><span>CABAÑA</span></button>
+                <button class="fn-nav-item locked" data-nav="reveal" onclick="transitionTo('reveal')"><span>CARTA</span></button>
+            </nav>
+        </div>
+        <div class="fn-right-group">
+            <div class="fn-pill"><span>DE: ALONSO</span></div>
+        </div>
+    </header>
+
+    <main class="cabin-stage">
+        <div class="gift-zone" id="giftZone" onclick="handleGiftTap(event)">
+            <div class="floor-shadow"></div>
+            <img
+                alt="Regalo de Winterfest"
+                class="gift-sprite"
+                id="giftSprite"
+                onerror="tryGiftExt(this)"
+            >
+            <div class="from-tag" id="fromTag">De: Alonso tu enamorado ♡</div>
+        </div>
+
+        <div class="cabin-hud">
+            <div class="cabin-hud-text" id="cabinText">Toca o haz clic en el regalo para centrarlo y abrirlo</div>
+            <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+            <div class="meter-count" id="meterCount">0 / 5 TOQUES</div>
+        </div>
+    </main>
+</section>
+
+<!-- ===== REVELACIÓN ===== -->
+<section id="reveal" class="screen">
+    <div class="bg-layer cabin-bg reveal-blur-bg" id="revealBg"></div>
+    <div class="reveal-scrim"></div>
+
+    <header class="fn-topbar">
+        <div class="fn-left-group">
+            <button class="fn-hamburger" onclick="transitionTo('cabin')" title="Volver">←</button>
+            <nav class="fn-nav">
+                <button class="fn-nav-item" data-nav="lobby" onclick="transitionTo('lobby')"><span>INICIO</span></button>
+                <button class="fn-nav-item" data-nav="cabin" onclick="transitionTo('cabin')"><span>CABAÑA</span></button>
+                <button class="fn-nav-item active" data-nav="reveal" onclick="transitionTo('reveal')"><span>CARTA</span></button>
+            </nav>
+        </div>
+        <div class="fn-right-group">
+            <button class="fn-pill" onclick="resetGiftAndGoCabin()"><span>↻ CERRAR REGALO</span></button>
+        </div>
+    </header>
+
+    <div class="reveal-wrap">
+        <div class="reveal-badge">★ DESBLOQUEADO · DE ALONSO</div>
+        <h2>TU POEMA ♡</h2>
+        <div class="poem-frame">
+            <img
+                alt="Poema de Alonso para Miranda"
+                id="poemImg"
+                onerror="tryPoemExt(this)"
+            >
+        </div>
+        <p class="poem-sign">De: Alonso tu enamorado</p>
+    </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
